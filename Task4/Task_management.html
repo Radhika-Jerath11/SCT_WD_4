@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoIT! - Professional Task Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="main-container">
+            <header class="app-header">
+                <h1 class="app-title">DoIT!</h1>
+                <p class="app-subtitle">Professional Task Management System</p>
+            </header>
+
+            <main class="main-content">
+                <div class="primary-section">
+                    <section class="task-composer">
+                        <h2 class="composer-title">
+                            ✨ Create New Task
+                        </h2>
+                        
+                        <div class="task-input-container">
+                            <textarea 
+                                class="task-input" 
+                                id="taskInput" 
+                                placeholder="What needs to be accomplished? Describe your task in detail..."
+                                rows="2"
+                                maxlength="500"
+                            ></textarea>
+                        </div>
+
+                        <div class="input-meta-grid">
+                            <input 
+                                type="date" 
+                                class="meta-input" 
+                                id="taskDate"
+                                title="Due Date"
+                            >
+                            <input 
+                                type="time" 
+                                class="meta-input" 
+                                id="taskTime"
+                                title="Due Time"
+                            >
+                            <select class="meta-input priority-select" id="taskPriority" title="Priority Level">
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                        </div>
+
+                        <button class="add-task-btn" onclick="addTask()" id="addTaskBtn">
+                            <span>Create Task</span>
+                        </button>
+                    </section>
+
+                    <section class="tasks-container">
+                        <div class="tasks-header">
+                            <h3 class="tasks-title" id="tasksTitle">All Tasks</h3>
+                            <select class="sort-dropdown" id="sortDropdown" onchange="handleSortChange()">
+                                <option value="priority">Sort by Priority</option>
+                                <option value="date">Sort by Date</option>
+                                <option value="created">Sort by Created</option>
+                                <option value="alphabetical">Sort Alphabetically</option>
+                            </select>
+                        </div>
+                        
+                        <div class="tasks-list" id="tasksList">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">📝</div>
+                                <h3>Ready to be productive?</h3>
+                                <p>Create your first task to get started with TaskFlow Pro</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="sidebar">
+                    <section class="analytics-section">
+                        <h3 class="analytics-title">📊 Analytics</h3>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-number" id="totalTasks">0</span>
+                                <div class="stat-label">Total</div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number" id="completedTasks">0</span>
+                                <div class="stat-label">Completed</div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number" id="pendingTasks">0</span>
+                                <div class="stat-label">Pending</div>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number" id="completionRate">0%</span>
+                                <div class="stat-label">Success Rate</div>
+                            </div>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                    </section>
+
+                    <section class="search-section">
+                        <div class="search-box">
+                            <input 
+                                type="text" 
+                                class="search-input" 
+                                id="searchInput" 
+                                placeholder="Search tasks..."
+                                oninput="handleSearch()"
+                            >
+                            <span class="search-icon">🔍</span>
+                        </div>
+                    </section>
+
+                    <section class="filter-section">
+                        <h3 class="filter-title">🎯 Filters</h3>
+                        
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" onclick="setFilter('all')">
+                                <span>All Tasks</span>
+                                <span class="filter-count" id="allCount">0</span>
+                            </button>
+                            <button class="filter-btn" onclick="setFilter('pending')">
+                                <span>Pending</span>
+                                <span class="filter-count" id="pendingCount">0</span>
+                            </button>
+                            <button class="filter-btn" onclick="setFilter('completed')">
+                                <span>Completed</span>
+                                <span class="filter-count" id="completedCount">0</span>
+                            </button>
+                            <button class="filter-btn" onclick="setFilter('today')">
+                                <span>Due Today</span>
+                                <span class="filter-count" id="todayCount">0</span>
+                            </button>
+                            <button class="filter-btn" onclick="setFilter('overdue')">
+                                <span>Overdue</span>
+                                <span class="filter-count" id="overdueCount">0</span>
+                            </button>
+                            <button class="filter-btn" onclick="setFilter('high')">
+                                <span>High Priority</span>
+                                <span class="filter-count" id="highCount">0</span>
+                            </button>
+                        </div>
+                    </section>
+                </aside>
+            </main>
+        </div>
+    </div>
+</body>
+<script src="./script.js"></script>
+</html>
+
